@@ -2,7 +2,6 @@ import pluginRss from "@11ty/eleventy-plugin-rss";
 import PostCSSPlugin from "@jgarber/eleventy-plugin-postcss";
 import syntaxHighlight from "@pborenstein/eleventy-md-syntax-highlight";
 import subsetting from "@photogabble/eleventy-plugin-font-subsetting";
-import postGraph from "@rknightuk/eleventy-plugin-post-graph";
 import dotenv from "dotenv";
 import {
   getAllBlogPosts,
@@ -32,6 +31,7 @@ import {
 } from "./src/js/11ty/filters.js";
 import { generateGallery, generateImage } from "./src/js/11ty/shortcodes.js";
 import mdIt from "./src/js/lib/markdown-it.js";
+import gopherGemini from "eleventy-plugin-gopher-gemini";
 
 dotenv.config();
 
@@ -75,12 +75,6 @@ export default async function (eleventyConfig) {
   /* Plugins */
   eleventyConfig.addPlugin(syntaxHighlight);
   eleventyConfig.addPlugin(PostCSSPlugin);
-  eleventyConfig.addPlugin(postGraph, {
-    limit: 1,
-    sort: "desc",
-    noLabels: true,
-    noStyles: true,
-  });
   eleventyConfig.addPlugin(subsetting, {
     enabled: process.env.ELEVENTY_ENV !== "production",
     dist: "_site/assets/fonts",
@@ -95,6 +89,7 @@ export default async function (eleventyConfig) {
     ],
   });
   eleventyConfig.addPlugin(pluginRss);
+  eleventyConfig.addPlugin(gopherGemini);
 
   /** Collections */
   eleventyConfig.addCollection("blog", getBlogPosts);
