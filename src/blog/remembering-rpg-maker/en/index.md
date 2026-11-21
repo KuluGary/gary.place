@@ -41,6 +41,6 @@ I even remember someone starting a game where all the characters were people fro
 
 Over the years I did a lot of stuff related to RPG Maker… I wrote in a magazine about RPG Maker games, I was hired as a level designer in a couple of commercial games on Steam, but in the end I never got to actually finish a game with RPG Maker.
 
-The nature of JRPGs is that you tend to want to create an epic story, and so it’s very easy to scale the game to something unmanageable for a kid learning game dev. Since most people using RPG Maker at the time were just starting up, the kind of epic game we wanted to make was not feasible for us. I stopped using RPG Maker with an important takeaway: anyone can get started making games by themselves! Just maybe don’t try to improvise a 50-hour Final Fantasy knock-off.
+The nature of JRPGs is that you tend to want to create an epic adventure, and so it’s very easy to scale the game to something unmanageable for a kid learning game dev. Since most people using RPG Maker at the time were just starting up, the kind of epic game we wanted to make was not feasible for us. I stopped using RPG Maker with an important takeaway: anyone can get started making games by themselves! Just maybe don’t try to improvise a 50-hour Final Fantasy knock-off.
 
 Have you ever tried any of the RPG Maker engines? If you did, did you ever finish a game with them or even a demo?

@@ -21,12 +21,6 @@ mark {
   font-weight: 600;
 }
 
-span.sub,
-p.sub {
-  font-style: italic;
-  color: var(--clr-text-faint-1);
-}
-
 span.center,
 p.center {
   text-align: center;
