@@ -30,7 +30,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
         env:
-          ENVIRONMENT: PRODUCTION
+          ENVIRONMENT: ${{ secrets.ENVIRONMENT }}
 
       - name: Build website
         run: npm run build
