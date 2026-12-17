@@ -4,12 +4,13 @@ export const fullPageMetadata = {
     url: process.env.REPOSITORY_URL,
   },
   title: "gary.place",
-  description: "A digital workshop featuring tech, art and game development.",
+  description:
+    "A a curated and handcrafted website; a patchwork of interests ranging from technology, art, literature and entertainment.",
   url: "https://gary.place",
   feedUrl: "https://gary.place/feed.xml",
   author: {
     name: "Gary Cuétara",
-    email: "",
+    email: "webmaster@gary.place",
   },
   social: {
     bsky: "https://bsky.app/profile/gary.place",
