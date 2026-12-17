@@ -16,6 +16,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      ENVIRONMENT: ${{ secrets.ENVIRONMENT }}
 
     steps:
       - name: Check out repository
@@ -29,8 +31,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-        env:
-          ENVIRONMENT: ${{ secrets.ENVIRONMENT }}
 
       - name: Build website
         run: npm run build

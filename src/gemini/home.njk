@@ -5,5 +5,7 @@ permalink: /gemini/index.gmi
 Welcome! This is my Gemini capsule. Please look around and see if you find anything that catches your eye.
 
 {% for post in collections.posts | filterByLang("en") %}
+{% if not post.data.draft %}
 {% gemLink "/~gary" + post.url + "index.gmi", 	post.data.title %}
+{% endif %}
 {% endfor %}
