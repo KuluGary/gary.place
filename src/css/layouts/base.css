@@ -765,4 +765,8 @@
   }
 
   /* Pagefind search matches */
+
+  .glightbox a {
+    color: red;
+  }
 }

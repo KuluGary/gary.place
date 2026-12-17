@@ -119,7 +119,7 @@ async function renderNewsletterHtml(slug, language) {
 }
 
 function getTranslationUrl(slug) {
-  const path = EMAIL_LANGUAGE === "en" ? `/newsletter/${slug}/es/` : `/newsletter/${slug}/`;
+  const path = EMAIL_LANGUAGE === "en" ? `/es/newsletter/${slug}/` : `/newsletter/${slug}/`;
 
   return new URL(path, SITE_URL).href;
 }
@@ -143,7 +143,7 @@ function appendTranslationFooter(html, slug) {
     <div style="font-family:ui-rounded,'Hiragino Maru Gothic ProN',Quicksand,Comfortaa,Manjari,'Arial Rounded MT','Arial Rounded MT Bold',Calibri,'Source Sans Pro',sans-serif; font-size:14px; line-height:1.7;">
       ${html.trim()}
       <hr style="border:0; border-top:1px solid;border-style:dotted">
-      <p style="font-size:12px; line-height:1.6; text-align:center; color:#888;">
+      <p style="font-size:12px; line-height:1.6; text-align:center;">
         ${footer}
       </p>
     </div>

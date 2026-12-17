@@ -32,7 +32,7 @@ After tinkering by myself for a while, I signed up to an [obscure forum](http://
 Inspired by the cool games everyone was making, I started developing “original” games. They used the default sprites, stuff I downloaded from the web with small touch-ups, or “Frankenstein”-ed characters made from parts of multiple sprites; but the story and characters were all made up.
 
 {% gallery section=category, slug=postSlug, style="--grid-cols:3" %}
-cry-of-fate.png | A pixel-art game with a medieval look. The main character is interacting with a market stall. | “Cry of Fate” was one of my first “serious” JRPGs. The sprites in this screenshot are modified from *Elebits: The Adventures of Kai and Zero*.
+cry-of-fate.png | A pixel-art game with a medieval look. The main character is interacting with a market stall. | “Cry of Fate” was one of my first “serious” JRPGs. The sprites in this screenshot are modified from <em>Elebits: The Adventures of Kai and Zero</em> and the <a href=”https://rpgmakerwiki.com/archive/thread/150334”>Inquisitor tilesets</a>.
 cry-of-fate-2.png | The same pixel-art game. This time, its a dimly-lit jail with a blonde guy chained to the wall. | The protagonist would wake up chained in a cell, and the first part of the game was an escape sequence. A stealth segment to start off sounds like a terrible design idea.
 dos-aceros.png | Another pixel-art game. A redheaded character is exploring a dimly lit house. | Another one of my projects was about two legendary immortal swordsmen that would clash once every 100 years. The plot twist was that the amnesiac main character is actually one of the two, and in the last few hours of the game you would have to fight him as a enemy boss with the rest of your party.
 {% endgallery %}

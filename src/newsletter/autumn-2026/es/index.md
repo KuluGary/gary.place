@@ -21,10 +21,18 @@ También escribí un [post completo](https://gary.place/blog/my-first-game-jam) 
 
 ## Aprendiendo japonés
 
-Pues, um… ¿Estoy aprendiendo japonés? A mediados de octubre empecé a estudiar japonés con recursos online. Miré por ahí las mejores maneras de hacerlo, y encontré una guía de estudio que estoy siguiendo. Se llama [Tofugu](https://www.tofugu.com/), y está a tope de recursos sobre japonés.
+Pues, um… ¿Estoy aprendiendo japonés? A mediados de octubre empecé a estudiar japonés con recursos online. Empecé memorizando las kanas con las [guías de Tofugu](https://www.tofugu.com), y ahora estoy siguiendo la [guía de japonés de TheMoeWay](https://learnjapanese.moe/routine/) junto a mi sesión diaria de [Anki](https://apps.ankiweb.net/).
+
+私は学習日本語です。ワクワクしいますね！
 
 ## Desarrollo web
 
-- Gemini capsule
-- Versión plaintext
-- Newsletter
+Aunque la mayoría estaréis leyendo esto en mi página de [newsletters](/newsletter), también es posible que lo hayáis recibido en vuestra bandeja de correo. Empecé a usar [Buttondown](https://buttondown.com) como proveedor de newsletter para enviar estas actualizaciones directamente a la gente, más que nada porque me parecía chulo.
+
+¡Espero que pruebes a recibirlas!
+
+Además de eso, he internacionalizado mi página web completamente. Puedes ir a la [versión española de mi web](/es) y leer algunos de mis artículos en español, así como otras páginas también traducidas.
+
+---
+
+Con el invierno tan cerca y las fiestas a la vuelta de la esquina, espero que pases muy buen tiempo y tomes montones de bebidas calentitas. ¡Nos vemos cuando el invierno termine!
