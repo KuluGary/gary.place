@@ -1,0 +1,54 @@
+name: Deploy Gemini capsule
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-gemini
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build website
+        run: npm run build
+
+      - name: Check Gemini output
+        run: test -f _site/gemini/index.gmi
+
+      - name: Configure SSH
+        env:
+          TILDE_TOWN_SSH_KEY: ${{ secrets.TILDE_TOWN_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$TILDE_TOWN_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' 'tilde.town ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILaUC+zvnSwWE+QdUy+H/SX83/Tn8gHmwX02YuGddUp2' >> ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Deploy to Tilde.town
+        run: |
+          scp -r -i ~/.ssh/id_ed25519 \
+            -o IdentitiesOnly=yes \
+            _site/gemini/. \
+            gary@tilde.town:~/public_gemini/
