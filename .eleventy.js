@@ -2,7 +2,6 @@ import pluginRss from "@11ty/eleventy-plugin-rss";
 import PostCSSPlugin from "@jgarber/eleventy-plugin-postcss";
 import syntaxHighlight from "@pborenstein/eleventy-md-syntax-highlight";
 import subsetting from "@photogabble/eleventy-plugin-font-subsetting";
-import postGraph from "@rknightuk/eleventy-plugin-post-graph";
 import dotenv from "dotenv";
 
 import { I18nPlugin, RenderPlugin } from "@11ty/eleventy";
@@ -16,6 +15,7 @@ import {
 import { getAllPosts, getAllPostsWithTranslations, getPostTagPages } from "./src/js/11ty/collections/post.js";
 import { limit, slice, split } from "./src/js/11ty/filters/array.js";
 import { formatDate, formatDuration, sortByDate } from "./src/js/11ty/filters/date.js";
+import { geminiMedia } from "./src/js/11ty/filters/gemini-media.js";
 import { optimizeRssImages } from "./src/js/11ty/filters/image.js";
 import { asciiPunct, plaintextHtml, plainUrl } from "./src/js/11ty/filters/plaintext.js";
 import { pad, unslugify } from "./src/js/11ty/filters/string.js";
@@ -27,6 +27,7 @@ import { generateImage } from "./src/js/11ty/shortcodes/images/image.js";
 import { addRule } from "./src/js/11ty/shortcodes/string.js";
 import mdIt from "./src/js/lib/markdown-it.js";
 import { fullPageMetadata, plainTextMetadata } from "./src/js/metadata.js";
+import gopherGemini from "eleventy-plugin-gopher-gemini";
 
 dotenv.config();
 
@@ -60,6 +61,7 @@ export default async function (eleventyConfig) {
 
   /** Filters */
   eleventyConfig.addFilter("formatDate", formatDate);
+  eleventyConfig.addFilter("geminiMedia", geminiMedia);
   eleventyConfig.addFilter("formatDuration", formatDuration);
   eleventyConfig.addFilter("sortByDate", sortByDate);
   eleventyConfig.addFilter("limit", limit);
@@ -91,12 +93,6 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPlugin(syntaxHighlight);
   eleventyConfig.addPlugin(PostCSSPlugin);
   eleventyConfig.addPlugin(RenderPlugin);
-  eleventyConfig.addPlugin(postGraph, {
-    limit: 1,
-    sort: "desc",
-    noLabels: true,
-    noStyles: true,
-  });
   eleventyConfig.addPlugin(I18nPlugin, {
     defaultLanguage: "en",
     errorMode: "allow-fallback",
@@ -114,6 +110,7 @@ export default async function (eleventyConfig) {
     ],
   });
   eleventyConfig.addPlugin(pluginRss);
+  eleventyConfig.addPlugin(gopherGemini);
 
   /** Collections */
   eleventyConfig.addCollection("blog", getBlogPosts);
@@ -127,6 +124,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addCollection("posts", getAllPosts);
   eleventyConfig.addCollection("postsWithTranslations", getAllPostsWithTranslations);
   eleventyConfig.addCollection("postTagPages", getPostTagPages);
+  eleventyConfig.addCollection("geminiPosts", (api) => api.getFilteredByGlob("src/blog/**/*.md"));
 
   if (isPlain) {
     eleventyConfig.ignores.add("./src/pages/**");

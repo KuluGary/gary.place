@@ -11,4 +11,4 @@ While I wanted to use an API to access HLTB data, I found a [forum thread](https
 
 It's fairly specific to my use case and it's not particularly performant or thought out, but if it can be of use to you, here you have it:
 
-<a href="/assets/files/dump-games.js" download>Download the script here.</a>
+[Download the script here.](/assets/files/dump-games.js)

@@ -1,0 +1,12 @@
+---
+pagination:
+  data: collections.geminiPosts
+  size: 1
+  alias: post
+
+permalink: "/gemini{{ post.url }}index.gmi"
+---
+
+# {{ post.data.title | safe }}
+
+{{ post.rawInput | geminiMedia(post.inputPath) | gemtext | safe }}
