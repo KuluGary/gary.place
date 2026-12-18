@@ -1,0 +1,14 @@
+---
+permalink: /gemroll/index.gmi
+---
+# My Gemroll
+
+=> /~gary/gemini/atom.xml Atom feed
+
+{% for post in collections.posts | filterByLang("en") -%}
+{% if not post.data.draft -%}
+{% set date = post.data.date | formatDate("yyyy-LL-dd") -%}
+{% set geminiUrl = "/~gary/gemini/" + date + "-" + post.data.postSlug + "/index.gmi" -%}
+{% gemLink geminiUrl, date + ": " + post.data.title %}
+{% endif -%}
+{% endfor %}

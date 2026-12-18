@@ -1,0 +1,28 @@
+---
+permalink: /gemini/atom.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+{% set posts = collections.posts | filterByLang("en") %}
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Gary's Gemroll</title>
+  <id>{{ metadata.url }}/gemini/atom.xml</id>
+  <link rel="alternate" type="text/html" href="{{ metadata.url }}/"/>
+  <link rel="self" type="application/atom+xml" href="{{ metadata.url }}/gemini/atom.xml"/>
+  <updated>{{ collections.geminiPosts[0].date | dateToRfc3339 }}</updated>
+  <author>
+    <name>Gary</name>
+  </author>
+  <generator uri="https://www.11ty.dev/">Eleventy.js</generator>
+  {% for post in posts %}
+    {% if not post.data.draft %}
+      <entry>
+        <title>{{ post.data.title | escape }}</title>
+        <link href="{{ metadata.url }}{{ post.url }}"/>
+        <id>{{ metadata.url }}{{ post.url }}</id>
+        <updated>{{ post.date | dateToRfc3339 }}</updated>
+        <summary>{{ post.data.description or post.data.title | escape }}</summary>
+      </entry>
+    {% endif %}
+  {% endfor %}
+</feed>

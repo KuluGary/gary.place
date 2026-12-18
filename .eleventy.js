@@ -124,7 +124,9 @@ export default async function (eleventyConfig) {
   eleventyConfig.addCollection("posts", getAllPosts);
   eleventyConfig.addCollection("postsWithTranslations", getAllPostsWithTranslations);
   eleventyConfig.addCollection("postTagPages", getPostTagPages);
-  eleventyConfig.addCollection("geminiPosts", (api) => api.getFilteredByGlob("src/blog/**/*.md"));
+  eleventyConfig.addCollection("geminiPosts", (api) =>
+    getAllPosts(api).filter((post) => post.data.lang === "en" && !post.data.draft),
+  );
 
   if (isPlain) {
     eleventyConfig.ignores.add("./src/pages/**");

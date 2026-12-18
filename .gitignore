@@ -4,4 +4,4 @@ _site
 .cache
 src/_data
 docs
-.obsidian
+.obsidian/workspace.json
