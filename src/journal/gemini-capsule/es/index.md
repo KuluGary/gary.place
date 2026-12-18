@@ -1,6 +1,6 @@
 ---
 title: He creado una cápsula de Gemini
-date: 2026-12-18
+date: 2026-12-18T13:10:00Z
 draft: false
 description: He creado una cápsula de Gemini basada en esta página web y está ahora online.
 tags:

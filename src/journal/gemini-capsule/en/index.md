@@ -1,6 +1,6 @@
 ---
 title: I created a Gemini Capsule
-date: 2026-12-18
+date: 2026-12-18T13:10:00Z
 draft: false
 description: I created a Gemini Capsule based on this website and is now online.
 tags:
