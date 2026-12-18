@@ -49,6 +49,12 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("./src/blog/**/assets");
   eleventyConfig.addPassthroughCopy("./src/journal/**/assets");
   eleventyConfig.addPassthroughCopy("./src/newsletter/**/assets");
+  for (const section of ["blog", "journal", "newsletter"]) {
+    eleventyConfig.addPassthroughCopy(
+      { [`./src/${section}`]: `gemini/${section}` },
+      { filter: "**/assets/**" },
+    );
+  }
   eleventyConfig.addPassthroughCopy({ "./src/assets/images/cap.svg": "plain/cap.svg" });
   eleventyConfig.addPassthroughCopy("_redirects");
 
