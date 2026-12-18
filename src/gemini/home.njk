@@ -4,9 +4,26 @@ permalink: /gemini/index.gmi
 
 Welcome! This is my Gemini capsule. Please look around and see if you find anything that catches your eye.
 
+## Links of interest
 
 {% gemLink "/~gary/gemlog",
 "My gemlog" %}
 {% gemLink "/~gary/about", "About me"%}
 {% gemLink "https://gary.place",
 "Website" %}
+
+## Recent posts
+
+{% for post in collections.posts | filterByLang("en") | limit(5) -%}
+{% if not post.data.draft -%}
+{% set date = post.data.date | formatDate("yyyy-LL-dd") -%}
+{% set geminiUrl = "/~gary/post/" + date + "-" + post.data.postSlug + "/index.gmi" -%}
+{% gemLink geminiUrl,date + ": " + post.data.title %}
+{% endif -%}
+{% endfor %}
+
+## Contact
+
+* Email: webmaster@gary.place
+* Mastodon: gary@tilde.zone
+* Bluesky: @gary.place
