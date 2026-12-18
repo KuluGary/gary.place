@@ -102,7 +102,7 @@ function getAssetBase(inputPath) {
   const slug = segments[sourceIndex + 2];
 
   if (sourceIndex === -1 || !section || !slug) return "";
-  return `/${encodeURIComponent(section)}/${encodeURIComponent(slug)}/assets/`;
+  return `/~gary/${encodeURIComponent(section)}/${encodeURIComponent(slug)}/assets/`;
 }
 
 function resolveAssetUrl(source, assetBase) {

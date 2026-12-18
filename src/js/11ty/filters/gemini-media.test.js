@@ -11,7 +11,7 @@ cover.png | Cover art | A caption | pixelated
 
   assert.equal(
     geminiMedia(markdown, inputPath),
-    "=> /blog/example-post/assets/cover.png Cover art",
+    "=> /~gary/blog/example-post/assets/cover.png Cover art",
   );
 });
 
@@ -22,7 +22,7 @@ theme.wav | Main theme | Artist
 
   assert.equal(
     geminiMedia(markdown, inputPath),
-    "=> /blog/example-post/assets/theme.wav Main theme",
+    "=> /~gary/blog/example-post/assets/theme.wav Main theme",
   );
 });
 
@@ -47,7 +47,7 @@ test("turns audio figures into links and leaves fenced examples untouched", () =
   assert.equal(
     geminiMedia(markdown, inputPath),
     [
-      "=> /blog/example-post/assets/theme.wav Theme",
+      "=> /~gary/blog/example-post/assets/theme.wav Theme",
       "",
       "```html",
       '<iframe src="https://example.com"></iframe>',
@@ -65,8 +65,8 @@ test("turns raw images and source-based audio elements into links", () => {
   assert.equal(
     geminiMedia(markdown, inputPath),
     [
-      "=> /blog/example-post/assets/cover.png Cover art",
-      "=> /blog/example-post/assets/theme.wav Listen to audio",
+      "=> /~gary/blog/example-post/assets/cover.png Cover art",
+      "=> /~gary/blog/example-post/assets/theme.wav Listen to audio",
     ].join("\n"),
   );
 });
@@ -94,6 +94,13 @@ test("resolves linked Markdown images to the public post asset path", () => {
 
   assert.equal(
     geminiMedia(markdown, inputPath),
-    "=> /blog/example-post/assets/map.gif Map screenshot",
+    "=> /~gary/blog/example-post/assets/map.gif Map screenshot",
+  );
+});
+
+test("uses the capsule home path for other content sections", () => {
+  assert.equal(
+    geminiMedia("{% image %}\ncover.png | Cover art\n{% endimage %}", "src/journal/example-post/en/index.md"),
+    "=> /~gary/journal/example-post/assets/cover.png Cover art",
   );
 });
