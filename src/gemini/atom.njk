@@ -2,13 +2,14 @@
 permalink: /gemini/atom.xml
 eleventyExcludeFromCollections: true
 ---
+{% set siteUrl = "gemini://tilde.town/~gary" %}
 <?xml version="1.0" encoding="utf-8"?>
 {% set posts = collections.posts | filterByLang("en") %}
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Gary's Gemroll</title>
-  <id>{{ metadata.url }}/gemini/atom.xml</id>
-  <link rel="alternate" type="text/html" href="{{ metadata.url }}/"/>
-  <link rel="self" type="application/atom+xml" href="{{ metadata.url }}/gemini/atom.xml"/>
+  <id>{{ siteUrl }}/atom.xml</id>
+  <link rel="alternate" type="text/html" href="{{ siteUrl }}/"/>
+  <link rel="self" type="application/atom+xml" href="{{ siteUrl }}/atom.xml"/>
   <updated>{{ collections.geminiPosts[0].date | dateToRfc3339 }}</updated>
   <author>
     <name>Gary</name>
@@ -18,8 +19,8 @@ eleventyExcludeFromCollections: true
     {% if not post.data.draft %}
       <entry>
         <title>{{ post.data.title | escape }}</title>
-        <link href="{{ metadata.url }}{{ post.url }}"/>
-        <id>{{ metadata.url }}{{ post.url }}</id>
+        <link href="{{ siteUrl }}{{ post.url }}"/>
+        <id>{{ siteUrl }}{{ post.url }}</id>
         <updated>{{ post.date | dateToRfc3339 }}</updated>
         <summary>{{ post.data.description or post.data.title | escape }}</summary>
       </entry>
