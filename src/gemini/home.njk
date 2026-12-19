@@ -18,12 +18,12 @@ Welcome! This is my Gemini capsule. Please look around and see if you find anyth
 {% if not post.data.draft -%}
 {% set date = post.data.date | formatDate("yyyy-LL-dd") -%}
 {% set geminiUrl = "/~gary/post/" + date + "-" + post.data.postSlug + "/index.gmi" -%}
-{% gemLink geminiUrl,date + ": " + post.data.title %}
+{% gemLink geminiUrl, date + ": " + post.data.title %}
 {% endif -%}
 {% endfor %}
 
 ## Contact
 
-* Email: webmaster@gary.place
-* Mastodon: gary@tilde.zone
-* Bluesky: @gary.place
+=> mailto:webmaster@gary.place Email
+=> https://tilde.zone/@gary Mastodon
+=> https://bsky.app/profile/gary.place Bluesky
